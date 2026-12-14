@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون علوم تجربی نهم — فصل ۱ تا ۵</title>
+
+<style>
+  :root{
+    --ink:#1f2937;
+    --muted:#64748b;
+    --line:#cbd5e1;
+    --accent:#0f766e;
+    --good:#15803d;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:#eef2f6;
+    color:var(--ink);
+    font-family:"Vazirmatn","IRANSans",Tahoma,"Segoe UI",sans-serif;
+    font-size:15px;
+    line-height:1.9;
+  }
+
+  .page{
+    max-width:820px;
+    margin:24px auto;
+    background:#fff;
+    padding:32px 36px 40px;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(15,23,42,.12);
+  }
+
+  /* ---------- سرصفحه ---------- */
+  .head{
+    text-align:center;
+    border-bottom:3px double var(--accent);
+    padding-bottom:14px;
+  }
+  .head .school{font-size:13px;color:var(--muted);letter-spacing:.5px}
+  .head h1{font-size:22px;margin:6px 0 2px}
+  .head .sub{font-size:14px;color:#475569}
+  .head .teacher{font-size:14px;margin-top:8px}
+  .head .teacher b{color:var(--accent)}
+
+  /* ---------- مشخصات دانش‌آموز ---------- */
+  .info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 24px;
+    margin:20px 0 10px;
+    font-size:14px;
+  }
+  .field{display:flex;align-items:flex-end;gap:6px;flex:1 1 220px}
+  .field label{white-space:nowrap;color:#334155}
+  .field input{
+    flex:1;
+    border:none;
+    border-bottom:1px dotted var(--line);
+    background:transparent;
+    font-family:inherit;
+    font-size:14px;
+    padding:2px 4px;
+    outline:none;
+  }
+  .field input:focus{border-bottom-color:var(--accent)}
+
+  /* ---------- سؤالات ---------- */
+  .questions{
+    list-style:none;
+    counter-reset:q;
+    padding:0;
+    margin:22px 0 0;
+  }
+  .q{
+    counter-increment:q;
+    border:1px solid #e2e8f0;
+    border-radius:10px;
+    padding:14px 16px 12px;
+    margin-bottom:14px;
+    break-inside:avoid;
+  }
+  .q-text{
+    margin:0 0 10px;
+    font-weight:600;
+  }
+  .q-text::before{
+    content:"سؤال " counter(q) " — ";
+    color:var(--accent);
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 14px;
+  }
+  @media (max-width:560px){
+    .options{grid-template-columns:1fr}
+    .page{padding:20px}
+  }
+
+  .options label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 10px;
+    border:1px solid #e2e8f0;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .options label:hover{background:#f1f5f9;border-color:var(--line)}
+  .options input{accent-color:var(--accent);cursor:pointer}
+
+  /* نمایش پاسخ صحیح */
+  .options label.correct{
+    background:#dcfce7;
+    border-color:var(--good);
+    font-weight:700;
+  }
+  .options label.wrong{
+    background:#fee2e2;
+    border-color:#dc2626;
+  }
+
+  /* ---------- دکمه‌ها ---------- */
+  .toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    margin-top:22px;
+  }
+  button{
+    font-family:inherit;
+    font-size:14px;
+    padding:9px 20px;
+    border-radius:9px;
+    border:1px solid var(--accent);
+    background:var(--accent);
+    color:#fff;
+    cursor:pointer;
+    transition:.15s;
+  }
+  button.ghost{background:#fff;color:var(--accent)}
+  button:hover{opacity:.88}
+
+  .result{
+    text-align:center;
+    margin-top:14px;
+    font-weight:700;
+    color:var(--good);
+    min-height:24px;
+  }
+
+  .foot{
+    margin-top:24px;
+    padding-top:12px;
+    border-top:1px dashed var(--line);
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  /* ---------- چاپ ---------- */
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff;font-size:13px}
+    .page{max-width:none;margin:0;padding:0;border-radius:0;box-shadow:none}
+    .no-print{display:none !important}
+    .q{border-color:#cbd5e1}
+    .options label{border-color:#e2e8f0}
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <!-- ===== صفحه اول: سرصفحه و مشخصات ===== -->
+  <header class="head">
+    <div class="school">ادارهٔ آموزش و پرورش — دبیرستان دورهٔ اول</div>
+    <h1>آزمون علوم تجربی پایهٔ نهم</h1>
+    <div class="sub">از فصل ۱ تا ۵ — ۲۰ سؤال چهارگزینه‌ای — هر سؤال ۱ نمره</div>
+    <div class="teacher">دبیر: <b>طیب زارعی</b></div>
+  </header>
+
+  <section class="info">
+    <div class="field">
+      <label for="name">نام و نام خانوادگی:</label>
+      <input id="name" type="text">
+    </div>
+    <div class="field">
+      <label for="cls">کلاس:</label>
+      <input id="cls" type="text">
+    </div>
+    <div class="field">
+      <label for="date">تاریخ:</label>
+      <input id="date" type="text">
+    </div>
+  </section>
+
+  <!-- ===== سؤالات ===== -->
+  <ol class="questions">
+
+    <!-- ۱ -->
+    <li class="q" data-answer="ب">
+      <p class="q-text">کدام‌یک مادهٔ خالص است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q1" value="الف"><span>الف) هوا</span></label>
+        <label><input type="radio" name="q1" value="ب"><span>ب) آب مقطر</span></label>
+        <label><input type="radio" name="q1" value="ج"><span>ج) آب نمک</span></label>
+        <label><input type="radio" name="q1" value="د"><span>د) شیر</span></label>
+      </div>
+    </li>
+
+    <!-- ۲ -->
+    <li class="q" data-answer="الف">
+      <p class="q-text">اگر ۵ گرم نمک در ۹۵ گرم آب حل شود، درصد جرمی نمک در محلول چند است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q2" value="الف"><span>الف) ۵٪</span></label>
+        <label><input type="radio" name="q2" value="ب"><span>ب) ۱۰٪</span></label>
+        <label><input type="radio" name="q2" value="ج"><span>ج) ۹۵٪</span></label>
+        <label><input type="radio" name="q2" value="د"><span>د) ۱۰۰٪</span></label>
+      </div>
+    </li>
+
+    <!-- ۳ -->
+    <li class="q" data-answer="ج">
+      <p class="q-text">کدام محلول اسیدی است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q3" value="الف"><span>الف) محلولی با pH = ۷</span></label>
+        <label><input type="radio" name="q3" value="ب"><span>ب) محلولی با pH = ۹</span></label>
+        <label><input type="radio" name="q3" value="ج"><span>ج) محلولی با pH = ۳</span></label>
+        <label><input type="radio" name="q3" value="د"><span>د) محلولی با pH = ۱۲</span></label>
+      </div>
+    </li>
+
+    <!-- ۴ -->
+    <li class="q" data-answer="ب">
+      <p class="q-text">کدام عبارت دربارهٔ محلول درست است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q4" value="الف"><span>الف) محلول مخلوطی ناهمگن است.</span></label>
+        <label><input type="radio" name="q4" value="ب"><span>ب) محلول مخلوطی همگن است.</span></label>
+        <label><input type="radio" name="q4" value="ج"><span>ج) محلول همیشه جامد است.</span></label>
+        <label><input type="radio" name="q4" value="د"><span>د) محلول فقط از دو مادهٔ جامد ساخته می‌شود.</span></label>
+      </div>
+    </li>
+
+    <!-- ۵ -->
+    <li class="q" data-answer="الف">
+      <p class="q-text">در کدام ترکیب پیوند یونی وجود دارد؟</p>
+      <div class="options">
+        <label><input type="radio" name="q5" value="الف"><span>الف) NaCl</span></label>
+        <label><input type="radio" name="q5" value="ب"><span>ب) H₂O</span></label>
+        <label><input type="radio" name="q5" value="ج"><span>ج) CO₂</span></label>
+        <label><input type="radio" name="q5" value="د"><span>د) O₂</span></label>
+      </div>
+    </li>
+
+    <!-- ۶ -->
+    <li class="q" data-answer="الف">
+      <p class="q-text">اتم کلر با عدد اتمی ۱۷ برای رسیدن به آرایش الکترونی پایدار، چند الکترون می‌گیرد؟</p>
+      <div class="options">
+        <label><input type="radio" name="q6" value="الف"><span>الف) ۱</span></label>
+        <label><input type="radio" name="q6" value="ب"><span>ب) ۲</span></label>
+        <label><input type="radio" name="q6" value="ج"><span>ج) ۷</span></label>
+        <label><input type="radio" name="q6" value="د"><span>د) ۸</span></label>
+      </div>
+    </li>
+
+    <!-- ۷ -->
+    <li class="q" data-answer="الف">
+      <p class="q-text">جداسازی اجزای نفت خام در برج تقطیر بر اساس اختلاف کدام ویژگی انجام می‌شود؟</p>
+      <div class="options">
+        <label><input type="radio" name="q7" value="الف"><span>الف) نقطهٔ جوش</span></label>
+        <label><input type="radio" name="q7" value="ب"><span>ب) رنگ</span></label>
+        <label><input type="radio" name="q7" value="ج"><span>ج) بو</span></label>
+        <label><input type="radio" name="q7" value="د"><span>د) جرم مولی</span></label>
+      </div>
+    </li>
+
+    <!-- ۸ -->
+    <li class="q" data-answer="ج">
+      <p class="q-text">مهم‌ترین گاز گلخانه‌ای که از سوختن سوخت‌های فسیلی تولید می‌شود، کدام است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q8" value="الف"><span>الف) O₂</span></label>
+        <label><input type="radio" name="q8" value="ب"><span>ب) N₂</span></label>
+        <label><input type="radio" name="q8" value="ج"><span>ج) CO₂</span></label>
+        <label><input type="radio" name="q8" value="د"><span>د) Ar</span></label>
+      </div>
+    </li>
+
+    <!-- ۹ -->
+    <li class="q" data-answer="الف">
+      <p class="q-text">خودرویی مسافت ۱۲۰ کیلومتر را در ۲ ساعت طی می‌کند. سرعت متوسط آن چند کیلومتر بر ساعت است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q9" value="الف"><span>الف) ۶۰</span></label>
+        <label><input type="radio" name="q9" value="ب"><span>ب) ۲۴۰</span></label>
+        <label><input type="radio" name="q9" value="ج"><span>ج) ۱۲۲</span></label>
+        <label><input type="radio" name="q9" value="د"><span>د) ۲</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۰ -->
+    <li class="q" data-answer="ب">
+      <p class="q-text">سرعت جسمی در مدت ۵ ثانیه از ۱۰ متر بر ثانیه به ۳۰ متر بر ثانیه می‌رسد. شتاب متوسط آن چند متر بر مجذور ثانیه است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q10" value="الف"><span>الف) ۲</span></label>
+        <label><input type="radio" name="q10" value="ب"><span>ب) ۴</span></label>
+        <label><input type="radio" name="q10" value="ج"><span>ج) ۵</span></label>
+        <label><input type="radio" name="q10" value="د"><span>د) ۲۰</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۱ -->
+    <li class="q" data-answer="ب">
+      <p class="q-text">در نمودار مکان ـ زمان، شیب خط نشان‌دهندهٔ چیست؟</p>
+      <div class="options">
+        <label><input type="radio" name="q11" value="الف"><span>الف) شتاب</span></label>
+        <label><input type="radio" name="q11" value="ب"><span>ب) سرعت</span></label>
+        <label><input type="radio" name="q11" value="ج"><span>ج) نیرو</span></label>
+        <label><input type="radio" name="q11" value="د"><span>د) جرم</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۲ -->
+    <li class="q" data-answer="ب">
+      <p class="q-text">دونده‌ای روی یک مسیر دایره‌ای به شعاع ۵۰ متر، نیم‌دور را می‌دود و به نقطهٔ مقابل می‌رسد. اندازهٔ جابه‌جایی او چند متر است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q12" value="الف"><span>الف) ۱۵۷</span></label>
+        <label><input type="radio" name="q12" value="ب"><span>ب) ۱۰۰</span></label>
+        <label><input type="radio" name="q12" value="ج"><span>ج) ۵۰</span></label>
+        <label><input type="radio" name="q12" value="د"><span>د) ۳۱۴</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۳ -->
+    <li class="q" data-answer="ج">
+      <p class="q-text">دو نیروی ۶ و ۸ نیوتونی عمود بر هم به یک جسم وارد می‌شوند. اندازهٔ برآیند آن‌ها چند نیوتون است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q13" value="الف"><span>الف) ۲</span></label>
+        <label><input type="radio" name="q13" value="ب"><span>ب) ۱۴</span></label>
+        <label><input type="radio" name="q13" value="ج"><span>ج) ۱۰</span></label>
+        <label><input type="radio" name="q13" value="د"><span>د) ۴۸</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۴ -->
+    <li class="q" data-answer="الف">
+      <p class="q-text">فنری با ثابت ۲۰۰ نیوتون بر متر را ۵ سانتی‌متر می‌کشیم. نیروی وارد بر فنر چند نیوتون است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q14" value="الف"><span>الف) ۱۰</span></label>
+        <label><input type="radio" name="q14" value="ب"><span>ب) ۴۰</span></label>
+        <label><input type="radio" name="q14" value="ج"><span>ج) ۱۰۰۰</span></label>
+        <label><input type="radio" name="q14" value="د"><span>د) ۴</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۵ -->
+    <li class="q" data-answer="ج">
+      <p class="q-text">وزن جسمی با جرم ۵ کیلوگرم روی زمین (g = ۱۰) چند نیوتون است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q15" value="الف"><span>الف) ۰٫۵</span></label>
+        <label><input type="radio" name="q15" value="ب"><span>ب) ۵</span></label>
+        <label><input type="radio" name="q15" value="ج"><span>ج) ۵۰</span></label>
+        <label><input type="radio" name="q15" value="د"><span>د) ۵۰۰</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۶ -->
+    <li class="q" data-answer="ب">
+      <p class="q-text">کدام عبارت دربارهٔ اصطکاک درست است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q16" value="الف"><span>الف) اصطکاک همیشه مضر است.</span></label>
+        <label><input type="radio" name="q16" value="ب"><span>ب) اصطکاک به جنس سطوح تماس بستگی دارد.</span></label>
+        <label><input type="radio" name="q16" value="ج"><span>ج) اصطکاک به وزن جسم بستگی ندارد.</span></label>
+        <label><input type="radio" name="q16" value="د"><span>د) اصطکاک در خلأ بیشتر است.</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۷ -->
+    <li class="q" data-answer="ج">
+      <p class="q-text">نیروی ۱۰۰ نیوتونی بر سطحی به مساحت ۰٫۵ متر مربع وارد می‌شود. فشار چند پاسکال است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q17" value="الف"><span>الف) ۵۰</span></label>
+        <label><input type="radio" name="q17" value="ب"><span>ب) ۱۰۰</span></label>
+        <label><input type="radio" name="q17" value="ج"><span>ج) ۲۰۰</span></label>
+        <label><input type="radio" name="q17" value="د"><span>د) ۰٫۰۰۵</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۸ -->
+    <li class="q" data-answer="ب">
+      <p class="q-text">در پیوند کووالانسی بین دو اتم، چه اتفاقی می‌افتد؟</p>
+      <div class="options">
+        <label><input type="radio" name="q18" value="الف"><span>الف) الکترون به‌طور کامل از یک اتم به اتم دیگر منتقل می‌شود.</span></label>
+        <label><input type="radio" name="q18" value="ب"><span>ب) اتم‌ها الکترون‌های خود را با هم به اشتراک می‌گذارند.</span></label>
+        <label><input type="radio" name="q18" value="ج"><span>ج) پروتون‌ها بین دو اتم جابه‌جا می‌شوند.</span></label>
+        <label><input type="radio" name="q18" value="د"><span>د) هر دو اتم الکترون از دست می‌دهند.</span></label>
+      </div>
+    </li>
+
+    <!-- ۱۹ -->
+    <li class="q" data-answer="د">
+      <p class="q-text">محلولی با pH = ۱۲ چه خاصیتی دارد؟</p>
+      <div class="options">
+        <label><input type="radio" name="q19" value="الف"><span>الف) اسید قوی</span></label>
+        <label><input type="radio" name="q19" value="ب"><span>ب) اسید ضعیف</span></label>
+        <label><input type="radio" name="q19" value="ج"><span>ج) خنثی</span></label>
+        <label><input type="radio" name="q19" value="د"><span>د) باز</span></label>
+      </div>
+    </li>
+
+    <!-- ۲۰ -->
+    <li class="q" data-answer="الف">
+      <p class="q-text">در حرکت یکنواخت روی خط راست، شتاب جسم چگونه است؟</p>
+      <div class="options">
+        <label><input type="radio" name="q20" value="الف"><span>الف) صفر است.</span></label>
+        <label><input type="radio" name="q20" value="ب"><span>ب) ثابت و مثبت است.</span></label>
+        <label><input type="radio" name="q20" value="ج"><span>ج) پیوسته افزایش می‌یابد.</span></label>
+        <label><input type="radio" name="q20" value="د"><span>د) پیوسته کاهش می‌یابد.</span></label>
+      </div>
+    </li>
+
+  </ol>
+
+  <!-- ===== دکمه‌ها ===== -->
+  <div class="toolbar no-print">
+    <button type="button" onclick="correctAnswers()">نمایش پاسخ صحیح</button>
+    <button type="button" class="ghost" onclick="gradeExam()">تصحیح آزمون</button>
+    <button type="button" class="ghost" onclick="window.print()">چاپ آزمون</button>
+  </div>
+
+  <div class="result no-print" id="result"></div>
+
+  <footer class="foot">
+    موفق باشید — دبیر: طیب زارعی
+  </footer>
+
+</div>
+
+<script>
+  const questions = document.querySelectorAll('.q');
+
+  /* نمایش گزینهٔ صحیح هر سؤال */
+  function correctAnswers(){
+    questions.forEach(q => {
+      const answer = q.dataset.answer;
+      q.querySelectorAll('.options label').forEach(label => {
+        const input = label.querySelector('input');
+        label.classList.toggle('correct', input.value === answer);
+      });
+    });
+  }
+
+  /* تصحیح آزمون و نمایش نمره */
+  function gradeExam(){
+    let score = 0;
+
+    questions.forEach(q => {
+      const answer = q.dataset.answer;
+      const chosen = q.querySelector('input:checked');
+
+      q.querySelectorAll('.options label').forEach(label => {
+        const input = label.querySelector('input');
+        label.classList.remove('correct', 'wrong');
+
+        if (input.value === answer) label.classList.add('correct');          // پاسخ صحیح سبز
+        if (chosen && input === chosen && input.value !== answer)
+          label.classList.add('wrong');                                      // پاسخ نادرست قرمز
+      });
+
+      if (chosen && chosen.value === answer) score++;
+    });
+
+    document.getElementById('result').textContent =
+      'نمرهٔ شما: ' + score + ' از ' + questions.length + ' (از ۲۰)';
+  }
+</script>
+</body>
+  </html>
